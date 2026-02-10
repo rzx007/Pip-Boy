@@ -1,0 +1,142 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #001000;
+  overflow: hidden;
+  color: #18ff62;
+}
+
+/* Scanline overlay */
+.scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.1) 50%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.03),
+      rgba(0, 255, 0, 0.01),
+      rgba(0, 0, 255, 0.03)
+    );
+  background-size: 100% 3px, 3px 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Vignette (inner shadow / concave screen feel) */
+.vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle,
+    transparent 60%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  z-index: 11;
+  pointer-events: none;
+}
+
+/* Screen flicker */
+@keyframes flicker {
+  0% {
+    opacity: 0.983;
+  }
+  5% {
+    opacity: 0.952;
+  }
+  10% {
+    opacity: 0.991;
+  }
+  15% {
+    opacity: 0.933;
+  }
+  20% {
+    opacity: 0.984;
+  }
+  25% {
+    opacity: 0.96;
+  }
+  30% {
+    opacity: 0.988;
+  }
+  35% {
+    opacity: 0.975;
+  }
+  40% {
+    opacity: 0.993;
+  }
+  45% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.987;
+  }
+  55% {
+    opacity: 0.963;
+  }
+  60% {
+    opacity: 0.99;
+  }
+  65% {
+    opacity: 0.955;
+  }
+  70% {
+    opacity: 0.985;
+  }
+  75% {
+    opacity: 0.97;
+  }
+  80% {
+    opacity: 0.992;
+  }
+  85% {
+    opacity: 0.96;
+  }
+  90% {
+    opacity: 0.988;
+  }
+  95% {
+    opacity: 0.978;
+  }
+  100% {
+    opacity: 0.99;
+  }
+}
+
+.flicker {
+  animation: flicker 0.15s infinite;
+}
+
+/* Text glow */
+.glowText {
+  text-shadow: 0 0 8px rgba(24, 255, 98, 0.6);
+}
+
+/* Content layer */
+.content {
+  position: relative;
+  z-index: 0;
+  height: 100%;
+  width: 100%;
+}
+
+/* Bottom CRT decoration line */
+.bottomLine {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(24, 255, 98, 0.1);
+  z-index: 12;
+  pointer-events: none;
+}

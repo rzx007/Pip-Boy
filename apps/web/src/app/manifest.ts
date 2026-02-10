@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Pip-Boy",
+    name: "Pip-Boy 3000",
     short_name: "Pip-Boy",
-    description: "my pwa app",
-    start_url: "/new",
+    description: "Pip-Boy 3000 Personal Information Processor",
+    start_url: "/stat",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#000000",
+    background_color: "#001A00",
+    theme_color: "#18FF62",
     icons: [
       {
         src: "/favicon/web-app-manifest-192x192.png",

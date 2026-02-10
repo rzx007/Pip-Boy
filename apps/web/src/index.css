@@ -245,3 +245,10 @@ a:hover {
   inherits: false;
   initial-value: 50%;
 }
+
+/* Map route draw animation */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

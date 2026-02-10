@@ -60,10 +60,9 @@ export default function PipBoyLayout({ children }: { children: React.ReactNode }
                 className={`
                   relative px-6 py-3 text-sm font-bold tracking-widest uppercase
                   transition-all duration-150 select-none
-                  ${
-                    isActive
-                      ? "text-pip-green bg-pip-green/10 border-b-2 border-pip-green"
-                      : "text-pip-green-dim hover:text-pip-green hover:bg-pip-green/5"
+                  ${isActive
+                    ? "text-pip-green bg-pip-green/10 border-b-2 border-pip-green"
+                    : "text-pip-green-dim hover:text-pip-green hover:bg-pip-green/5"
                   }
                 `}
               >

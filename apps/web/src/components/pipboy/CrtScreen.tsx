@@ -4,9 +4,10 @@ import styles from "@/styles/crt.module.css";
 
 interface CrtScreenProps {
   children: ReactNode;
+  className?: string;
 }
 
-export default function CrtScreen({ children }: CrtScreenProps) {
+export default function CrtScreen({ children, className }: CrtScreenProps) {
   return (
     <div className={styles.container}>
       {/* Overlay layers */}

@@ -5,10 +5,7 @@
   "scripts": {
     "dev": "next dev --port 3001",
     "build": "next build",
-    "start": "next start",
-    "tauri": "tauri",
-    "desktop:dev": "tauri dev",
-    "desktop:build": "tauri build"
+    "start": "next start"
   },
   "dependencies": {
     "@Pip-Boy/auth": "workspace:*",
@@ -48,7 +45,6 @@
   "devDependencies": {
     "@Pip-Boy/config": "workspace:*",
     "@tailwindcss/postcss": "^4.1.10",
-    "@tauri-apps/cli": "^2.4.0",
     "@types/node": "^20",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",

@@ -27,6 +27,7 @@
 .netlify
 .wrangler
 .alchemy
+local.db
 
 # Environment & local files
 .env*

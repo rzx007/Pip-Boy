@@ -7,6 +7,7 @@ node_modules
 dist
 build
 *.tsbuildinfo
+local.db
 
 # Environment variables
 .env
@@ -21,6 +22,7 @@ build
 .idea
 *.swp
 *.swo
+
 *~
 .DS_Store
 

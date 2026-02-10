@@ -72,7 +72,6 @@ export default function PipImageModal({
                   alt={title}
                   className="max-h-[320px] w-auto object-contain"
                   style={{
-                    filter: "drop-shadow(0 0 15px rgba(24,255,98,0.4))",
                     imageRendering: "pixelated",
                     border: "3px solid rgba(24,255,98,0.4)",
                     boxShadow: "0 0 25px rgba(24,255,98,0.3)",

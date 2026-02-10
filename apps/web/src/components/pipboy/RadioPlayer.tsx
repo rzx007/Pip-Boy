@@ -4,10 +4,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import PipButton from "./PipButton";
 
-export default function RadioPlayer() {
-  const [audioUrl, setAudioUrl] = useState<string | null>(null);
+export interface DefaultTrack {
+  url: string;
+  name: string;
+}
+
+interface RadioPlayerProps {
+  defaultTracks?: DefaultTrack[];
+}
+
+export default function RadioPlayer({ defaultTracks = [] }: RadioPlayerProps) {
+  const firstDefault = defaultTracks[0];
+  const [audioUrl, setAudioUrl] = useState<string | null>(firstDefault?.url ?? null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [fileName, setFileName] = useState("");
+  const [fileName, setFileName] = useState(firstDefault?.name ?? "");
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -74,8 +84,8 @@ export default function RadioPlayer() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Cleanup old
-    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    // Cleanup old (only blob URLs from file input)
+    if (audioUrl?.startsWith("blob:")) URL.revokeObjectURL(audioUrl);
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -109,7 +119,7 @@ export default function RadioPlayer() {
   useEffect(() => {
     return () => {
       cancelAnimationFrame(rafRef.current);
-      if (audioUrl) URL.revokeObjectURL(audioUrl);
+      if (audioUrl?.startsWith("blob:")) URL.revokeObjectURL(audioUrl);
     };
   }, [audioUrl]);
 

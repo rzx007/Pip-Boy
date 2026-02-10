@@ -9,13 +9,17 @@ const STATIONS = [
   { name: "Enclave Radio", freq: "88.1 MHz", signal: "████░░░░░░" },
 ];
 
+const DEFAULT_TRACKS = [
+  { url: "/radio/The End of the World - Skeeter Davis.mp3", name: "The End of the World - Skeeter Davis" },
+];
+
 export default function RadioPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold tracking-wider text-pip-green">RADIO</h1>
 
       {/* Audio player with spectrum */}
-      <RadioPlayer />
+      <RadioPlayer defaultTracks={DEFAULT_TRACKS} />
 
       {/* Station list (decorative) */}
       <div className="border border-pip-green/20">

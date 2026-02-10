@@ -3,10 +3,11 @@
 import { useState } from "react";
 
 import PipButton from "@/components/pipboy/PipButton";
+import TerminalChat from "@/components/pipboy/TerminalChat";
 import TerminalHacker from "@/components/pipboy/TerminalHacker";
 
 export default function DataPage() {
-  const [view, setView] = useState<"logs" | "hacker">("logs");
+  const [view, setView] = useState<"logs" | "hacker" | "ai">("ai");
 
   const logs = [
     { time: "14:32:01", msg: "System boot sequence complete." },
@@ -20,19 +21,25 @@ export default function DataPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold tracking-wider text-pip-green">DATA</h1>
 
-      {/* Sub-navigation */}
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <PipButton
-          variant={view === "logs" ? "default" : "outline"}
-          onClick={() => setView("logs")}
+          variant={view === "ai" ? "default" : "outline"}
+          onClick={() => setView("ai")}
         >
-          System Logs
+          AI Assistant
         </PipButton>
+
         <PipButton
           variant={view === "hacker" ? "default" : "outline"}
           onClick={() => setView("hacker")}
         >
           Terminal Hacker
+        </PipButton>
+        <PipButton
+          variant={view === "logs" ? "default" : "outline"}
+          onClick={() => setView("logs")}
+        >
+          System Logs
         </PipButton>
       </div>
 
@@ -63,6 +70,8 @@ export default function DataPage() {
           <TerminalHacker />
         </div>
       )}
+
+      {view === "ai" && <TerminalChat />}
     </div>
   );
 }

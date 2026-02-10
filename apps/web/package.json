@@ -13,6 +13,7 @@
   "dependencies": {
     "@Pip-Boy/auth": "workspace:*",
     "@Pip-Boy/env": "workspace:*",
+    "@ai-sdk/deepseek": "^2.0.18",
     "@ai-sdk/devtools": "^0.0.2",
     "@ai-sdk/google": "^3.0.1",
     "@ai-sdk/react": "^3.0.3",

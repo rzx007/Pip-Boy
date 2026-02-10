@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
+import { LogOut, User } from "lucide-react";
 
+import { authClient } from "@/lib/auth-client";
 import { usePipBoySound } from "@/lib/pipboy-sounds";
+import { useStatStore } from "@/stores/stat";
 
+import PipButton from "./PipButton";
 import CrtScreen from "./CrtScreen";
 import PageTransition from "./PageTransition";
 
@@ -18,9 +23,24 @@ const TABS = [
 
 export default function PipBoyLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { play } = usePipBoySound();
+  const { level, currentHp, maxHp, currentAp, maxAp } = useStatStore();
+  const { data: session } = authClient.useSession();
 
   const activeIndex = TABS.findIndex((tab) => pathname.startsWith(tab.path));
+
+  const handleSignOut = async () => {
+    play("click");
+    await authClient.signOut({
+      fetchOptions: {
+        onSuccess: () => {
+          router.replace("/login");
+          play("confirm");
+        },
+      },
+    });
+  };
 
   return (
     <CrtScreen>
@@ -66,9 +86,27 @@ export default function PipBoyLayout({ children }: { children: React.ReactNode }
 
         {/* ── Bottom Status Bar ── */}
         <div className="flex shrink-0 items-center justify-between border-t border-pip-green/20 px-6 py-2 text-xs text-pip-green-dim">
-          <span>HP 100/100</span>
-          <span>LEVEL 1</span>
-          <span>AP 80/80</span>
+          <div className="flex items-center gap-4">
+            <span>HP {currentHp}/{maxHp}</span>
+            <span>LEVEL {level}</span>
+            <span>AP {currentAp}/{maxAp}</span>
+          </div>
+          {session && (
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5 text-pip-green">
+                <User size={12} />
+                <span className="font-mono uppercase">{session.user.name}</span>
+              </div>
+              <PipButton
+                variant="ghost"
+                onClick={handleSignOut}
+                className="h-6 px-2 py-1 text-[10px]"
+              >
+                <LogOut size={10} className="mr-1" />
+                LOGOUT
+              </PipButton>
+            </div>
+          )}
         </div>
       </div>
     </CrtScreen>

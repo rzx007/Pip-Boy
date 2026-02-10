@@ -3,6 +3,11 @@
 import { useCallback, useEffect, useState } from "react";
 
 import PipProgressBar from "@/components/pipboy/PipProgressBar";
+import VaultBoySprite from "@/components/pipboy/VaultBoySprite";
+import type { VaultBoyState } from "@/components/pipboy/VaultBoySprite";
+import { useStatStore } from "@/stores/stat";
+
+const CAPS = 12500;
 
 interface SysInfo {
   cpu: { load: number; cores: number[] };
@@ -23,9 +28,16 @@ function formatUptime(seconds: number): string {
   return `${h}h ${m}m`;
 }
 
+function getVaultBoyState(batteryPercent: number): VaultBoyState {
+  if (batteryPercent < 20) return "happynessLow";
+  if (batteryPercent < 50) return "foodLow";
+  return "ok";
+}
+
 export default function StatPage() {
   const [data, setData] = useState<SysInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { level, maxHp, currentHp, maxAp, currentAp, setFromBattery } = useStatStore();
 
   const fetchData = useCallback(async () => {
     try {
@@ -43,6 +55,16 @@ export default function StatPage() {
     const interval = setInterval(fetchData, 5000);
     return () => clearInterval(interval);
   }, [fetchData]);
+
+  // 同步到全局 stat（必须在所有 return 之前，遵守 Hooks 顺序）
+  const batteryPercent = data
+    ? data.battery.hasBattery
+      ? data.battery.percent
+      : 100
+    : 100;
+  useEffect(() => {
+    setFromBattery(batteryPercent);
+  }, [batteryPercent, setFromBattery]);
 
   if (error) {
     return (
@@ -70,24 +92,61 @@ export default function StatPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-baseline justify-between">
+      {/* <div className="flex items-baseline justify-between">
         <h1 className="text-2xl font-bold tracking-wider text-pip-green">STATUS</h1>
         <span className="text-xs text-pip-green-dim">
           {data.os.hostname} | {data.os.distro} | UP {formatUptime(data.uptime)}
         </span>
+      </div> */}
+      {/* ═══ Top Bar: LVL / HP / AP ═══ */}
+      <div className="grid grid-cols-3 gap-4">
+        {/* LVL */}
+        <div className="space-y-1">
+          <div className="flex items-baseline justify-between">
+            <span className="text-sm font-bold text-pip-green">LVL {level}</span>
+          </div>
+          <PipProgressBar value={60} color="green" />
+        </div>
+
+        {/* HP */}
+        <div className="space-y-1">
+          <div className="flex items-baseline justify-between">
+            <span className="text-sm font-bold text-pip-green">HP</span>
+            <span className="text-xs text-pip-green-dim">
+              {currentHp}/{maxHp}
+            </span>
+          </div>
+          <PipProgressBar
+            value={batteryPercent}
+            color={batteryPercent < 20 ? "red" : batteryPercent < 50 ? "amber" : "green"}
+          />
+        </div>
+
+        {/* AP */}
+        <div className="space-y-1">
+          <div className="flex items-baseline justify-between">
+            <span className="text-sm font-bold text-pip-green">AP</span>
+            <span className="text-xs text-pip-green-dim">
+              {currentAp}/{maxAp}
+            </span>
+          </div>
+          <PipProgressBar value={100} color="green" />
+        </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {/* Health / Battery */}
-        <div className="space-y-3 border border-pip-green/20 p-4">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-pip-green-dim">
-            Health (Battery)
-          </h2>
-          <PipProgressBar
-            value={batteryValue}
-            valueText={batteryText}
-            color={batteryValue < 20 ? "red" : batteryValue < 50 ? "amber" : "green"}
-          />
+        {/* Vault Boy */}
+        <div className="flex flex-col items-center border border-pip-green/20 p-4">
+          <div className="aspect-square w-full max-w-[340px]">
+            <VaultBoySprite state={getVaultBoyState(batteryPercent)} animate />
+          </div>
+          <span className="mt-2 text-[10px] uppercase tracking-widest text-pip-green-dim">
+            {batteryPercent >= 50
+              ? "Condition: Good"
+              : batteryPercent >= 20
+                ? "Condition: Hungry"
+                : "Condition: Critical"}
+          </span>
         </div>
 
         {/* CPU Load */}
@@ -107,7 +166,7 @@ export default function StatPage() {
               <PipProgressBar
                 key={i}
                 value={core}
-                label={`C${i}`}
+                label={`C${i < 10 ? `0${i}` : i}`}
                 valueText={`${core}%`}
                 color={core > 80 ? "red" : "green"}
               />
@@ -115,9 +174,17 @@ export default function StatPage() {
           </div>
         </div>
 
-        {/* Memory */}
+        {/* Health + Memory */}
         <div className="space-y-3 border border-pip-green/20 p-4">
           <h2 className="text-sm font-bold uppercase tracking-widest text-pip-green-dim">
+            Health (Battery)
+          </h2>
+          <PipProgressBar
+            value={batteryValue}
+            valueText={batteryText}
+            color={batteryValue < 20 ? "red" : batteryValue < 50 ? "amber" : "green"}
+          />
+          <h2 className="mt-2 text-sm font-bold uppercase tracking-widest text-pip-green-dim">
             Memory
           </h2>
           <PipProgressBar

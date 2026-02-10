@@ -1,13 +1,38 @@
 # Pip-Boy
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines Next.js, Self, and more.
+A modern, web-based recreation of the classic Fallout **Pip-Boy 3000** – complete with CRT effects, STAT/INV/DATA/MAP/RADIO tabs, system diagnostics, and a desktop shell via Tauri.
 
-## Features
+This project was bootstrapped with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), then customized into a Pip-Boy-style system monitor and utility app.
+
+## Pip-Boy UI Overview
+
+- **CRT Screen**: Scanlines, vignette, flicker, green phosphor text, and glow (`CrtScreen` component).
+- **Tabs**: `STAT`, `INV`, `DATA`, `MAP`, `RADIO` in the top navigation (see `apps/web/src/components/pipboy/PipBoyLayout.tsx`).
+- **STAT**:
+  - Vault Boy sprite (multiple states via sprite sheets in `public/pipboy/`).
+  - Live system diagnostics via `/api/sysinfo` (CPU, memory, battery, OS, uptime).
+  - HP/AP/Level bars and S.P.E.C.I.A.L. style stats.
+- **INV**:
+  - Local task/inventory list implemented with Zustand + `localStorage`.
+  - Weight/Value style fields and Pip-Boy-styled list UI.
+- **DATA**:
+  - System logs view.
+  - Terminal hacking minigame inspired by Fallout terminals.
+- **RADIO**:
+  - Local audio file player.
+  - Web Audio API spectrum visualizer rendered in Pip-Boy green.
+- **MAP**:
+  - Placeholder Pip-Boy map view and markers ready for integration.
+- **Boot & Screensaver**:
+  - Vault-Tec style boot sequence on startup.
+  - Idle “burn-in” screensaver with drifting amber glow.
+
+## Tech Stack
 
 - **TypeScript** - For type safety and improved developer experience
-- **Next.js** - Full-stack React framework
+- **Next.js** - Full-stack React framework (App Router)
 - **TailwindCSS** - Utility-first CSS for rapid UI development
-- **shadcn/ui** - Reusable UI components
+- **shadcn/ui** - Reusable UI components, restyled to match Pip-Boy
 - **Drizzle** - TypeScript-first ORM
 - **SQLite/Turso** - Database engine
 - **Authentication** - Better-Auth

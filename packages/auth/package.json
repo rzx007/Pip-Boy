@@ -1,0 +1,24 @@
+{
+  "name": "@Pip-Boy/auth",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@Pip-Boy/db": "workspace:*",
+    "@Pip-Boy/env": "workspace:*",
+    "better-auth": "catalog:",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@Pip-Boy/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

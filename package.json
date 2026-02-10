@@ -1,0 +1,33 @@
+{
+  "name": "Pip-Boy",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "check-types": "turbo check-types",
+    "dev:native": "turbo -F native dev",
+    "dev:web": "turbo -F web dev",
+    "db:push": "turbo -F @Pip-Boy/db db:push",
+    "db:studio": "turbo -F @Pip-Boy/db db:studio",
+    "db:generate": "turbo -F @Pip-Boy/db db:generate",
+    "db:migrate": "turbo -F @Pip-Boy/db db:migrate",
+    "db:local": "turbo -F @Pip-Boy/db db:local"
+  },
+  "dependencies": {
+    "@Pip-Boy/env": "workspace:*",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@Pip-Boy/config": "workspace:*",
+    "@types/node": "^22.13.14",
+    "turbo": "^2.6.3",
+    "typescript": "catalog:"
+  },
+  "packageManager": "pnpm@10.26.2"
+}

@@ -1,0 +1,3 @@
+{
+  "extends": "@Pip-Boy/config/tsconfig.base.json"
+}

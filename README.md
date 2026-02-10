@@ -11,10 +11,9 @@ Built with [Better-Tech Stack](https://github.com/Anomalyco/create-better-stack)
 - [Features](#features)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
-- [Development](#development)
 - [Screens & Components](#screens--components)
 - [Assets](#assets)
-- [Scripts](#available-scripts)
+- [API Routes](#api-routes)
 
 ---
 
@@ -65,42 +64,49 @@ Built with [Better-Tech Stack](https://github.com/Anomalyco/create-better-stack)
 ## Tech Stack
 
 ### Core Framework
+
 - **TypeScript** - For type safety and improved DX
 - **Next.js 16.1.6** - Full-stack React framework (App Router)
 - **React 19.2.3** - UI library
 
 ### Styling
+
 - **TailwindCSS 4.1.10** - Utility-first CSS
 - **PostCSS** - For Tailwind compilation
 
 ### UI Components
+
 - **shadcn/ui** - Reusable UI components
 - **lucide-react** - Icon library
 - **Base UI** - Headless component primitives
 
 ### Animation
+
 - **motion 12.34.0** - Production-ready animation library
 
 ### Map & Interactions
+
 - **@panzoom/panzoom 4.6.1** - SVG pan and zoom library
 
 ### Authentication
+
 - **Better-Auth** - Authentication solution
 - **Email & Password**: Full auth flow
 
 ### Database
+
 - **Drizzle ORM** - TypeScript-first ORM
 - **SQLite/Turso** - Database engine
 
 ### AI Integration
+
 - **@ai-sdk/deepseek 2.0.18** - AI SDK
 - **@ai-sdk/react 3.0.3** - React hooks for AI
 - **@ai-sdk/devtools 0.0.2** - AI development tools
 
-### Desktop
-- **Tauri** - Build native desktop applications
 
 ### Audio
+
 - **use-sound 5.0.0** - Sound effects
 - **Web Audio API** - Spectrum visualization
 
@@ -111,53 +117,61 @@ Built with [Better-Tech Stack](https://github.com/Anomalyco/create-better-stack)
 ### Core Functionality
 
 ✅ **Authentication System**
-  - RobCo Industries themed login/signup pages
-  - Email + password authentication
-  - Persistent sessions
-  - Protected routes (redirects unauthenticated users)
-  - CRT effects on auth pages
+
+- RobCo Industries themed login/signup pages
+- Email + password authentication
+- Persistent sessions
+- Protected routes (redirects unauthenticated users)
+- CRT effects on auth pages
 
 ✅ **AI Chat Assistant**
-  - Terminal-style chat interface in DATA tab
-  - Powered by DeepSeek AI
-  - Vault-Tec/Robco themed responses
-  - SessionStorage for chat history (persists across page reloads)
-  - Streaming responses with natural scrolling
+
+- Terminal-style chat interface in DATA tab
+- Powered by DeepSeek AI
+- Vault-Tec/Robco themed responses
+- SessionStorage for chat history (persists across page reloads)
+- Streaming responses with natural scrolling
 
 ✅ **Interactive Map System**
-  - Mojave Wasteland map with 8 key locations
-  - 3 preset routes with animated SVG paths
-  - Pan and zoom support (drag & wheel)
-  - New Vegas landmark with popup modal
-  - Route information panel (distance, time, difficulty)
-  - Click locations to view details
-  - Animated path markers (looping dots)
+
+- Mojave Wasteland map with 8 key locations
+- 3 preset routes with animated SVG paths
+- Pan and zoom support (drag & wheel)
+- New Vegas landmark with popup modal
+- Route information panel (distance, time, difficulty)
+- Click locations to view details
+- Animated path markers (looping dots)
 
 ✅ **Terminal Hacking Minigame**
-  - Word-guessing minigame inspired by Fallout terminals
-  - ROBCO TERMLINK PROTOCOL branding
-  - 4 attempts to crack password
+
+- Word-guessing minigame inspired by Fallout terminals
+- ROBCO TERMLINK PROTOCOL branding
+- 4 attempts to crack password
 
 ✅ **Live System Diagnostics**
-  - CPU usage
-  - Memory usage
-  - Battery status
-  - Operating system info
-  - Uptime statistics
+
+- CPU usage
+- Memory usage
+- Battery status
+- Operating system info
+- Uptime statistics
 
 ✅ **Audio Player**
-  - Local file upload support
-  - Play/pause controls
-  - Real-time spectrum visualization
-  - Pip-Boy green themed visualizer
+
+- Local file upload support
+- Play/pause controls
+- Real-time spectrum visualization
+- Pip-Boy green themed visualizer
 
 ✅ **Inventory Management**
-  - Add/remove items
+
+- Add/remove items
 - Weight/Value fields
 - Pip-Boy styled list UI
 - LocalStorage persistence
 
 ✅ **Radio Player**
+
 - - Preset radio stations
 - - Volume control
 - Spectrum visualizer
@@ -165,24 +179,28 @@ Built with [Better-Tech Stack](https://github.com/Anomalyco/create-better-stack)
 ### Visual Effects
 
 ✅ **CRT Screen Effects**
-  - Scanlines overlay
-  - Vignette (dark corners)
+
+- Scanlines overlay
+- Vignette (dark corners)
 - - Screen flicker effect
   - Green phosphor glow on all text
   - Text shadow for glow effect
 
 ✅ **Boot Sequence**
-  - Vault-Tec style boot animation on startup
+
+- Vault-Tec style boot animation on startup
 - ROBCO INDUSTRIES branding
 - System initialization messages
   - Progress indicators
 
 ✅ **Screensaver**
-  - Idle "burn-in" screensaver
-  - Drifting amber glow effect
-  - Prevents phosphor burn-in on static screens
+
+- Idle "burn-in" screensaver
+- Drifting amber glow effect
+- Prevents phosphor burn-in on static screens
 
 ✅ **Vault Boy Sprites**
+
 - Multiple states: Food, Happiness, Ok
 - Animated sprite sheets
 - React state-driven animations
@@ -190,19 +208,22 @@ Built with [Better-Tech Stack](https://github.com/Anomalyco/create-better-stack)
 ### Pip-Boy Styling
 
 ✅ **Color Scheme**
-  - Primary: `#18FF62` (Pip-Boy green)
-  - Dim: `#10A83E` (Pip-Boy green dim)
-  - Background: `#001A00` (Pip-Boy background)
-  - Accent: `#FFB642` (Pip-Boy amber)
-  - Warning: `#FF4136` (Pip-Boy red)
+
+- Primary: `#18FF62` (Pip-Boy green)
+- Dim: `#10A83E` (Pip-Boy green dim)
+- Background: `#001A00` (Pip-Boy background)
+- Accent: `#FFB642` (Pip-Boy amber)
+- Warning: `#FF4136` (Pip-Boy red)
 
 ✅ **Typography**
-  - Roboto Mono (monospace font)
-  - Uppercase labels and headers
-  - Terminal-style spacing and alignment
+
+- Roboto Mono (monospace font)
+- Uppercase labels and headers
+- Terminal-style spacing and alignment
 
 ✅ **Sound Effects**
-  - Click, hover, tab, confirm, error sounds
+
+- Click, hover, tab, confirm, error sounds
 - Context-aware audio feedback
 
 ---
@@ -248,123 +269,36 @@ Pip-Boy/
 
 ## Getting Started
 
-### Prerequisites
+**Prerequisites:** Node.js 18+, pnpm
 
-- Node.js 18+ and pnpm
-- Git (optional, for cloning)
-
-### Installation
+**One-time setup:**
 
 ```bash
-# Clone the repository
 git clone <repository-url>
 cd Pip-Boy
-
-# Install dependencies
 pnpm install
-
-# Initialize database (optional, for local development)
+cp apps/web/.env.example apps/web/.env   # then edit .env
 pnpm db:push
 pnpm db:generate
-
-# Start development server
 pnpm dev
 ```
 
-### Environment Setup
+App runs at [http://localhost:3001](http://localhost:3001).
 
-The application uses environment variables. Copy `.env.example` to `.env`:
+**Environment variables** (in `apps/web/.env`): `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `CORS_ORIGIN`, `DEEPSEEK_API_KEY`. See `apps/web/.env.example` for full list.
 
-```bash
-# Database
-DATABASE_URL=file:local.db
+**Scripts:**
 
-# Authentication
-BETTER_AUTH_SECRET=<your-secret-key>
-BETTER_AUTH_URL=http://localhost:3001
-CORS_ORIGIN=http://localhost:3001
-
-# AI
-DEEPSEEK_API_KEY=<your-deepseek-api-key>
-
-# Google (optional, for alternative AI provider)
-GOOGLE_GENERATIVE_AI_API_KEY=<your-google-api-key>
-```
-
-### Database Setup
-
-```bash
-# Push schema to database
-pnpm db:push
-
-# Run migrations
-pnpm db:migrate
-
-# Generate TypeScript client types
-pnpm db:generate
-
-# Start local SQLite database (for testing without server)
-pnpm db:local
-```
-
-### Running the App
-
-```bash
-# Development mode (with hot reload)
-pnpm dev
-
-# Build for production
-pnpm build
-
-# Start production server
-pnpm start
-```
-
-The app will be available at [http://localhost:3001](http://localhost:3001).
-
----
-
-## Development
-
-### Available Scripts
-
-```bash
-# Core Development
-pnpm dev              # Start development server (web)
-pnpm build            # Build all applications for production
-pnpm start            # Start production server (web)
-
-# TypeScript
-pnpm check-types      # Check TypeScript types across all apps
-
-# Database
-pnpm db:push          # Push schema changes to database
-pnpm db:generate       # Generate database client/types
-pnpm db:migrate        # Run database migrations
-pnpm db:local          # Start local SQLite database
-pnpm db:studio         # Open database studio UI
-
-# Desktop
-pnpm desktop:dev      # Start Tauri desktop app in development
-pnpm desktop:build     # Build Tauri desktop app for production
-
-# Utilities
-pnpm generate-pwa-assets # Generate PWA assets
-```
-
-### Project Commands
-
-```bash
-# Create new app
-pnpm create @Pip-Boy/web <app-name>
-
-# Add UI component
-pnpm dlx shadcn@latest add <component>
-
-# Build
-pnpm build              # Build all apps
-pnpm type-check         # Type-check all apps
-```
+| Command | Description |
+|---------|-------------|
+| `pnpm dev` | Start dev server |
+| `pnpm build` / `pnpm start` | Build / run production |
+| `pnpm check-types` | TypeScript check |
+| `pnpm db:push` | Push schema to DB |
+| `pnpm db:generate` | Generate DB types |
+| `pnpm db:migrate` | Run migrations |
+| `pnpm db:studio` | Open Drizzle Studio |
+| `pnpm dlx shadcn@latest add <component>` | Add shadcn component |
 
 ---
 
@@ -462,50 +396,23 @@ pnpm type-check         # Type-check all apps
 ## API Routes
 
 ### `/api/ai`
+
 - **POST** - Chat with DeepSeek AI
 - Vault-Tec themed system prompt
 - Streaming responses
 - Session-based conversation context
 
 ### `/api/sysinfo`
+
 - **GET** - System diagnostics
 - CPU, memory, battery, OS, uptime information
 - Live system monitoring via `systeminformation` package
 
 ### `/api/auth/[...all]`
+
 - **Better-Auth** authentication endpoints
 - Sign in, sign up, sign out
 - Session management
-
----
-
-## Configuration
-
-### Environment Variables
-
-```bash
-# Database
-DATABASE_URL=file:local.db              # SQLite database path
-
-# Authentication
-BETTER_AUTH_SECRET=<min-32-chars>  # Secret key for auth
-BETTER_AUTH_URL=http://localhost:3001  # Auth callback URL
-CORS_ORIGIN=http://localhost:3001      # CORS allowed origins
-
-# AI Integration
-DEEPSEEK_API_KEY=<deepseek-key>        # DeepSeek API key
-GOOGLE_GENERATIVE_AI_API_KEY=<google-key> # Optional: Google AI key (alternative)
-
-# Development
-NODE_ENV=development|production|test
-```
-
-### Type Safety
-
-- **Strict mode** enabled
-- **No any types** - Full type safety
-- **TypeScript 5.x+** target ES2022+
-- **Path aliases** configured for clean imports
 
 ---
 
@@ -514,6 +421,7 @@ NODE_ENV=development|production|test
 ### Common Issues
 
 **Database connection errors**
+
 ```bash
 # Ensure database is initialized
 pnpm db:push
@@ -521,6 +429,7 @@ pnpm db:generate
 ```
 
 **Authentication not working**
+
 ```bash
 # Check environment variables
 echo $DEEPSEEK_API_KEY
@@ -530,6 +439,7 @@ pnpm db:studio
 ```
 
 **Build errors**
+
 ```bash
 # Clear cache and rebuild
 rm -rf .turbo
@@ -537,6 +447,7 @@ pnpm build
 ```
 
 **Map not loading**
+
 ```bash
 # Check browser console for panzoom errors
 # Verify image assets exist
